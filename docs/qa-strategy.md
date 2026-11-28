@@ -10,7 +10,7 @@ does, and where the record of each check is kept. It describes the setup as of 2
 | Risk | Checks | Where | Gate |
 | --- | --- | --- | --- |
 | A rule works differently from what the feature spec says | Unit tests and browser tests named by acceptance criteria ids; a script fails when a ticked criterion has no test | `src/**/*.test.ts`, `e2e/`, `scripts/check-conventions.ts`, [`criteria-coverage.md`](criteria-coverage.md) | Every PR |
-| A rule works differently from the book | The owner checks careers against their own books by hand, with the private pack loaded | Not recorded in the repo (see Known gaps) | None |
+| A rule works differently from the book | The owner checks each career, species, education entry and rules section against the book by hand, with the private pack loaded | [`qa-log/rules-checks.md`](qa-log/rules-checks.md) | None; after each pack revision that changes an item |
 | A change to the engine that no test notices | Stryker mutation testing of `src/engine` | `stryker.config.json`, `.github/workflows/mutation.yml`, [`qa-log/`](qa-log/) | None; monthly and by hand |
 | The same seed gives a different character on a later run | Seeded dice through `diceFor(seed, path)`; seed sweeps on 200 fixed seeds check repeatability | `src/engine/dice.ts`, `src/engine/invariants.test.ts` | Every PR |
 | A rule that should hold for every seed fails for some seeds | Seed sweeps: characteristic ranges, how Finish career ends, a species changes no dice total | `src/engine/invariants.test.ts` | Every PR |
@@ -33,7 +33,7 @@ the pull request. The deploy to GitHub Pages runs only after CI passes on `main`
 | Build | Claude writes the code and the tests, and names criteria in `// Criteria:` comments | Reads the pull request |
 | Test plan | `playwright-test-planner` writes plans to `specs/`; `playwright-test-generator` turns them into specs | Nothing required |
 | Review | A review pass reads the branch and lists findings; fixes go in their own commit | Reads the findings |
-| Rules check | None | Checks the rules against the books with the private pack |
+| Rules check | None | Checks the private pack against the books and records each check in `docs/qa-log/rules-checks.md` |
 | Merge | None | Merges the pull request |
 | Failing or flaky tests | `playwright-test-monitor` sorts failures into regressions, broken tests and flaky tests; `playwright-test-healer` fixes broken tests | Decides on any `test.fixme` or removed test |
 
@@ -74,6 +74,7 @@ checks.
 - Stryker leaves out the seed sweeps and runs with its TypeScript checker off (`tsconfigFile` names a
   missing file, because Stryker's tsconfig rewrite calls an API TypeScript 7 lacks). Mutants that only the
   sweeps or the type checker would catch count as survived.
-- Checks of the rules against the books are made by hand and are not recorded in the repo. The repo holds
+- Checks of the rules against the books are made by hand. [`qa-log/rules-checks.md`](qa-log/rules-checks.md)
+  records them; as of 2026-11-28 one of 21 items (Agent, at pack revision 3) has a recorded check. The repo holds
   only invented data, so CI never runs a real career pack.
 - The conventions check can't tell whether a comment or a count in a doc is accurate; that is left to review.
